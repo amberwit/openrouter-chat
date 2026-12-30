@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OpenRouter Chat</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,6 +61,24 @@
             <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
           </svg>
         </button>
+        <div id="mode-switcher" role="group" aria-label="Generation mode">
+          <button class="mode-btn active" data-mode="chat" title="Chat with a text model">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Chat</span>
+          </button>
+          <button class="mode-btn" data-mode="image" title="Generate images (FLUX, Nano Banana, GPT Image, ...)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>Image</span>
+          </button>
+          <button class="mode-btn" data-mode="speech" title="Generate speech (text-to-speech)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <span>Speech</span>
+          </button>
+          <button class="mode-btn" data-mode="video" title="Generate videos (Veo, Seedance, ...)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+            <span>Video</span>
+          </button>
+        </div>
         <div id="model-selector-wrapper">
           <select id="model-selector" disabled>
             <option value="">Set API key first</option>
@@ -78,7 +97,7 @@
               </svg>
             </div>
             <h1>OpenRouter Chat</h1>
-            <p>Chat with any AI model through OpenRouter. Set your API key in Settings to begin.</p>
+            <p>Chat with any AI model — or create images, speech, and video — through OpenRouter. Set your API key in Settings to begin.</p>
             <div class="welcome-hints">
               <div class="hint-card" data-prompt="Explain quantum computing in simple terms">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
@@ -99,6 +118,7 @@
 
       <!-- Input Area -->
       <div id="input-area">
+        <div id="media-options" class="hidden"></div>
         <div id="input-wrapper">
           <div id="attachment-previews" class="hidden"></div>
           <input type="file" id="file-input" multiple hidden>
